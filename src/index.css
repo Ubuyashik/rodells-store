@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Crisp custom scrollbars matching alabaster/slate aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Architectural matte dot-grid backdrop for adhesive sticker preview */
+.sticker-stage {
+  background-color: #F3F4F6;
+  background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Realistic adhesive retail sticker card */
+.retail-sticker-preview {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(17, 24, 39, 0.04),
+    0 8px 20px rgba(17, 24, 39, 0.07);
+}
+
+/* Right slide-over drawer shadow matching Stitch reference */
+.drawer-elevation {
+  box-shadow: -4px 0 16px rgba(17, 24, 39, 0.04);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(15, 41, 66, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+/* Subtle kiosk scanner ready pulse */
+@keyframes scannerPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.scanner-dot-pulse {
+  animation: scannerPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scanLaserPulse {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.scan-laser-pulse {
+  animation: scanLaserPulse 1.6s ease-in-out infinite;
+}
+
+/* iPhone / mobile safe-area helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on smartphones */
+@media (max-width: 767px) {
+  input[type='text'],
+  input[type='search'],
+  input[type='password'],
+  input[type='number'],
+  input[type='date'],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Keep SVG barcodes razor-sharp */
+.barcode-svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   DEDICATED PRINT LAYOUTS (Thermal 50x30mm & A4 Sheet Grid)
+   ========================================================= */
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    width: 100% !important;
+  }
+
+  /* A4 Multi-Label Grid */
+  .print-grid-a4 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+    width: 100%;
+  }
+
+  /* Thermal Roll Stack (50mm x 30mm each) */
+  .print-stack-thermal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4mm;
+  }
+
+  .print-label-card {
+    background: #FFFFFF;
+    border: 0.75pt solid #9CA3AF;
+    border-radius: 2mm;
+    padding: 3mm 3.5mm;
+    box-sizing: border-box;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    color: #111827;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .print-stack-thermal .print-label-card {
+    width: 56mm;
+    min-height: 32mm;
+    border-style: dashed;
+    border-color: #D1D5DB;
+  }
+
+  .print-label-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4B5563;
+    border-bottom: 0.5pt solid #E5E7EB;
+    padding-bottom: 1mm;
+    margin-bottom: 1.5mm;
+  }
+
+  .print-label-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2mm;
+    margin-bottom: 1.5mm;
+  }
+
+  .print-label-name {
+    font-size: 8.5pt;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #111827;
+  }
+
+  .print-label-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0F2942;
+    white-space: nowrap;
+  }
+
+  .print-label-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    color: #4B5563;
+    margin-bottom: 1.5mm;
+  }
+
+  .print-label-barcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-label-barcode svg {
+    width: 100%;
+    max-width: 48mm;
+    height: 11mm;
+  }
+
+  .print-label-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.12em;
+    margin-top: 0.5mm;
+    color: #111827;
+  }
+}
